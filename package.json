@@ -1,0 +1,11 @@
+{
+  "name": "yousen-journal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node scripts/collect.mjs"
+  },
+  "dependencies": {
+    "astro": "^6.0.0"
+  }
+}
