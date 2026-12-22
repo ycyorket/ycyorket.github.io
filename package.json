@@ -7,5 +7,9 @@
   },
   "dependencies": {
     "astro": "^6.0.0"
+  },
+  "overrides": {
+    "shiki": "4.7.0",
+    "@shikijs/langs": "4.7.0"
   }
 }
