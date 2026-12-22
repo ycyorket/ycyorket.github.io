@@ -388,7 +388,7 @@ input {
   width: 100%;
   margin: 1.7em 0;
   border-collapse: collapse;
-  border-block: 1px solid color-mix(in srgb, var(--fg) 45%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--fg) 45%, var(--bg));
   font-size: 15.5px;
   line-height: 1.6;
   font-variant-numeric: tabular-nums;
