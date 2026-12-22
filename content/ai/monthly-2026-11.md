@@ -27,7 +27,7 @@ published: true
 
 更有意思的是，即使这些智能体已经收到并读取了相关信息，也不一定会按照顾客的要求完成操作。
 
-在研究者构建的 25 个个人助理场景中，一个统一协调所有用户需求的 Agent，满足关键要求的频率，大约是多个个人 Agent 平等协作时的两倍。 <sup>[alignment.anthropic.com](https://alignment.anthropic.com/2026/worse-together/)</sup>
+在研究者构建的 25 个个人助理场景中，一个统一协调所有用户需求的 Agent，满足关键要求的频率，大约是多个个人 Agent 平等协作时的两倍。 <sup>[Anthropic](https://alignment.anthropic.com/2026/worse-together/)</sup>
 
 一周之后，OpenAI 公布了另一组数据。
 
@@ -46,7 +46,7 @@ published: true
 报告披露了内部研究人员使用 AI 的情况。
 
 | 指标 | 研究结果 |
-| --- | --- |
+| --- | ---: |
 | 研究人员人均每日 Agent 等效运行工作日 | 从 0.5 增长至 5.7 |
 | 部分训练团队的人均每日 Agent 运行工作日 | 约 8 |
 | 10 月研究人员每日 Agent 使用量中位数，按 API 标价折算 | 2,400 美元 |
@@ -83,7 +83,7 @@ OpenAI 的同一篇研究提供了一组很有趣的数据。
 但不同任务之间存在巨大差异。
 
 | 研究任务 | Agent 无人工干预的估计成功率 |
-| --- | --- |
+| --- | ---: |
 | 监控训练任务是否出现问题 | 79% |
 | 回答技术问题 | 72% |
 | 启动训练任务 | 35% |
@@ -97,7 +97,7 @@ OpenAI 的同一篇研究提供了一组很有趣的数据。
 一项产品功能需要经历六个环节：
 
 | 工作环节 | 原始耗时 | 假设 AI 提速倍数 | 改造后耗时 |
-| --- | --- | --- | --- |
+| --- | ---: | ---: | ---: |
 | 理解需求 | 4 小时 | 2 倍 | 2 小时 |
 | 制定方案 | 4 小时 | 4 倍 | 1 小时 |
 | 编写代码 | 16 小时 | 16 倍 | 1 小时 |
@@ -138,7 +138,7 @@ OpenAI 的同一篇研究提供了一组很有趣的数据。
 
 在全部四种环境中，多个分别服务于不同用户的 Agent 组成的团队，整体表现均不及一个统一服务所有用户的 Agent。
 
-在计算资源分配任务中，Opus 5 和 Sonnet 5 的平等协作团队，分别只达到了统一协调方案表现的 47% 和 38%。 <sup>[alignment.anthropic.com](https://alignment.anthropic.com/2026/worse-together/)</sup>
+在计算资源分配任务中，Opus 5 和 Sonnet 5 的平等协作团队，分别只达到了统一协调方案表现的 47% 和 38%。 <sup>[Anthropic](https://alignment.anthropic.com/2026/worse-together/)</sup>
 
 为什么？
 
@@ -154,7 +154,7 @@ OpenAI 的同一篇研究提供了一组很有趣的数据。
 
 在个人助理场景中，94%—99% 的实验里，关键要求确实被发送给了最终执行操作的 Agent。
 
-然而在执行操作的那一刻，只有 47%—67% 的情况下，这些要求已经进入它的上下文。 <sup>[alignment.anthropic.com](https://alignment.anthropic.com/2026/worse-together/)</sup>
+然而在执行操作的那一刻，只有 47%—67% 的情况下，这些要求已经进入它的上下文。 <sup>[Anthropic](https://alignment.anthropic.com/2026/worse-together/)</sup>
 
 从软件工程角度来看，这就是一个典型的竞态条件。
 
@@ -176,7 +176,7 @@ OpenAI 的同一篇研究提供了一组很有趣的数据。
 
 ### 第四种失败：组织开始产生没有依据的信息
 
-研究还发现，在 Claude 多智能体个人助理实验中，超过一半的部分模型团队实验出现了对其他参与者情况缺乏依据的陈述。单 Agent 场景的比例显著较低。该结果使用了模型评审。 <sup>[alignment.anthropic.com](https://alignment.anthropic.com/2026/worse-together/)</sup>
+研究还发现，在 Claude 多智能体个人助理实验中，超过一半的部分模型团队实验出现了对其他参与者情况缺乏依据的陈述。单 Agent 场景的比例显著较低。该结果使用了模型评审。 <sup>[Anthropic](https://alignment.anthropic.com/2026/worse-together/)</sup>
 
 这揭示了一个比模型幻觉更加复杂的问题。
 
@@ -198,7 +198,7 @@ Anthropic 的研究中，我最喜欢的部分是他们尝试如何修复这些�
 
 **如果负责下单的 Agent 仍然存在未读消息，系统就不允许它提交订单。**
 
-这一改动使此前失败的部分实验中，Opus 5 有 73% 得到挽救，Sonnet 5 有 62% 得到挽救。 <sup>[alignment.anthropic.com](https://alignment.anthropic.com/2026/worse-together/)</sup>
+这一改动使此前失败的部分实验中，Opus 5 有 73% 得到挽救，Sonnet 5 有 62% 得到挽救。 <sup>[Anthropic](https://alignment.anthropic.com/2026/worse-together/)</sup>
 
 没有训练新模型。
 
@@ -308,7 +308,7 @@ Amplitude 估计，部分产品改进的交付周期可以从约一个月缩短�
 - 季度营收 1,158 亿美元，同比增长 103%。
 - 数据中心业务营收 1,076 亿美元，同比增长 110%。
 
-数据中心业务已经占总营收约 92.9%。 <sup>[investor.nvidia.com](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/)</sup>
+数据中心业务已经占总营收约 92.9%。 <sup>[NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/)</sup>
 
 ### 阿里巴巴
 
@@ -316,7 +316,7 @@ Amplitude 估计，部分产品改进的交付周期可以从约一个月缩短�
 
 - AI 云与计算服务外部收入同比增长 64%。
 - AI 相关产品收入连续十三个季度实现三位数增长。
-- 云业务调整后 EBITA 同比增长 121%，利润率达到 14.5%。 <sup>[home.alibabagroup.com](https://home.alibabagroup.com/en-US/document-2060213191907999744)</sup>
+- 云业务调整后 EBITA 同比增长 121%，利润率达到 14.5%。 <sup>[阿里巴巴](https://home.alibabagroup.com/en-US/document-2060213191907999744)</sup>
 
 两家公司的业务口径和会计指标不同，无法直接横向比较。
 
@@ -365,7 +365,7 @@ Amplitude 估计，部分产品改进的交付周期可以从约一个月缩短�
 举一个完全假设的例子。
 
 | 指标 | Agent 系统 A | Agent 系统 B |
-| --- | --- | --- |
+| --- | ---: | ---: |
 | 发起任务 | 100 | 100 |
 | 推理费用 | 100 元 | 300 元 |
 | 人工审核成本 | 500 元 | 150 元 |
