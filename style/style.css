@@ -84,11 +84,11 @@ input[type="button"]{
     justify-content: center;
 }
 
-#logo {
-    background-image: url(../asset/yousenLogo.png);
-    background-size: 7rem 7rem;
-    height: 7rem;
-    width: 7rem;
+#monogram {
+    font: italic 5rem/7rem Georgia, serif;
+    text-align: center;
+    width: 1.25em;
+    flex-shrink: 0;
 }
 
 #websiteDescription {

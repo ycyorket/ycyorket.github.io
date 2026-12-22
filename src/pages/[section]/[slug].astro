@@ -16,11 +16,11 @@ const { section } = Astro.params;
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="description" content={summary}/>
-    <title>{title} · Yousen</title>
+    <title>{title} · Eugène</title>
     <script is:inline>try {document.documentElement.classList.toggle('dark',localStorage.yousen==='1')} catch {}</script>
   </head>
   <body>
-    <header><a class="brand" href="/">Yousen</a><a href={'/#' + section}>{section === 'ai' ? 'AI 观察' : '旅行'}</a></header>
+    <header><a class="brand" href="/">Eugène</a><a href={'/#' + section}>{section === 'ai' ? 'AI 观察' : '旅行'}</a></header>
     <main><article class="prose"><time>{date}</time><h1 style="font-size:clamp(30px,4vw,48px)">{title}</h1><Content /></article></main>
     <footer><a href="/">首页</a><a href={'/#' + section}>返回栏目</a></footer>
   </body>

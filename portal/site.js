@@ -36,7 +36,7 @@ function route() {
   }
   const active = views.find((x) => !x.hidden);
   document.title =
-    current === "index" ? initialTitle : active.querySelector("h2").textContent + " · Yousen";
+    current === "index" ? initialTitle : active.querySelector("h2").textContent + " · Eugène";
   if (guide) guide.scrollIntoView({ block: "center" });
   else if (city) $(".places").scrollIntoView({ block: "center" });
   else scrollTo(0, 0);
