@@ -591,3 +591,29 @@ article pre {
   max-width: 570px;
   margin: 0 auto;
 }
+
+#atlas a[aria-current] { color: var(--hot); }
+#atlas a[aria-current] circle { stroke-width: 3; r: 6px; }
+#atlas path { pointer-events: none; }
+.places {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 14px auto;
+  max-width: 570px;
+  gap: 6px 12px;
+}
+.places a {
+  text-align: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.places a[aria-current] {
+  font-weight: 600;
+  color: var(--ink);
+  border-color: currentColor;
+}
+#place-detail { text-align: center; margin: 20px 0; }
+#place-detail a { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 1020px) {
+  #atlas a.minor:not(:focus):not(:hover):not([aria-current]) .map-label { display: none; }
+}

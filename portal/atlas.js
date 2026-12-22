@@ -158,46 +158,40 @@ function atlas() {
           (0.35 + random()) +
           '" fill="currentColor" opacity=".58"/>';
   });
-  const cities = [
-    ["马德里", -3.7, 40.42, -199, -14, "madrid"],
-    ["首尔", 126.98, 37.57, 194, -64, "seoul"],
-  ];
-  for (const [name, lon, lat, x, y, id] of cities) {
-    const [a, c] = project(lon, lat),
-      k = x < 0 ? -1 : 1;
-    art +=
-      '<a href="#' +
-      id +
-      '" aria-label="' +
-      name +
-      '"><path d="M' +
-      a +
-      " " +
-      c +
-      "L" +
-      (x - k * 32) +
-      " " +
-      y +
-      "H" +
-      (x - k * 5) +
-      '" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="' +
-      a +
-      '" cy="' +
-      c +
-      '" r="5" fill="var(--hot)" stroke="var(--bg)" stroke-width="2"/><text x="' +
-      x +
-      '" y="' +
-      (y + 6) +
-      '" text-anchor="' +
-      (k < 0 ? "end" : "start") +
-      '" font-size="17" font-weight="600" fill="currentColor" stroke="var(--bg)" stroke-width="5" paint-order="stroke">' +
-      name +
-      '</text><rect x="' +
-      (k < 0 ? x - 60 : x - 8) +
-      '" y="' +
-      (y - 18) +
-      '" width="70" height="36" fill="transparent"/></a>';
-  }
+  // Keep the map and the accessible city list in sync. Coordinates are longitude, latitude.
   s.innerHTML = art;
+  const svg = (tag, attrs) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
+  };
+  for (const place of document.querySelectorAll(".places a")) {
+    const [lon, lat] = place.dataset.coords.split(",").map(Number);
+    const [x, y] = place.dataset.label.split(",").map(Number);
+    const [a, c, visible] = project(lon, lat);
+    if (visible < 0) continue;
+    const k = Math.sign(x);
+    const mark = svg("a", { href: place.hash, "aria-label": place.textContent, class: place.className });
+    const label = svg("g", { class: "map-label" });
+    const text = svg("text", {
+      x, y: y + 6, "text-anchor": k < 0 ? "end" : "start",
+      "font-weight": 600, fill: "currentColor", stroke: "var(--bg)",
+      "stroke-width": 5, "paint-order": "stroke"
+    });
+    text.textContent = place.textContent;
+    const path = "M" + xy([a, c]) + "L" + xy([x - k * 30, y]) + "H" + (x - k * 5);
+    label.append(
+      svg("path", { d: path, fill: "none", stroke: "var(--bg)", "stroke-width": 3 }),
+      svg("path", { d: path, fill: "none", stroke: "currentColor", "stroke-width": 1.25 }),
+      text,
+      svg("rect", { x: k < 0 ? x - 76 : x - 8, y: y - 20, width: 84, height: 40, fill: "transparent" })
+    );
+    mark.append(label,
+      svg("circle", { cx: a, cy: c, r: 5, fill: "var(--hot)", stroke: "var(--bg)", "stroke-width": 2 }),
+      svg("title", {})
+    );
+    mark.lastChild.textContent = place.textContent;
+    s.append(mark);
+  }
 }
 atlas();

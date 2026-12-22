@@ -3,13 +3,26 @@ const all = (selector) => Array.from(document.querySelectorAll(selector));
 const globe = $("#atlas");
 const dialog = $("dialog");
 const views = all("[data-view]");
-const cities = all(".city");
+const places = all(".places a");
 const initialTitle = document.title;
 const homeMap = globe.parentElement;
 
 function route() {
   const hash = location.hash.slice(1);
-  const city = cities.find((city) => city.id === hash);
+  const city = places.find((place) => place.hash === location.hash);
+  const guide = city && document.getElementById(hash);
+  const detail = $("#place-detail");
+  detail.hidden = !city || Boolean(guide);
+  for (const link of [...places, ...all("#atlas a")]) {
+    if (city && link.getAttribute("href") === city.hash) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+  if (!detail.hidden) {
+    const [lon, lat] = city.dataset.coords.split(",");
+    const link = detail.querySelector("a");
+    link.href = "https://www.google.com/maps/search/?api=1&query=" + lat + "," + lon;
+    link.textContent = "在地图上查看" + city.textContent;
+  }
   const current = city ? "travel" : views.find((x) => x.dataset.view === hash)?.dataset.view || "index";
   if (dialog.open) dialog.close();
   views.forEach((view) => (view.hidden = view.dataset.view !== current));
@@ -24,7 +37,8 @@ function route() {
   const active = views.find((x) => !x.hidden);
   document.title =
     current === "index" ? initialTitle : active.querySelector("h2").textContent + " · Yousen";
-  if (city) city.scrollIntoView({ block: "center" });
+  if (guide) guide.scrollIntoView({ block: "center" });
+  else if (city) $(".places").scrollIntoView({ block: "center" });
   else scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
@@ -52,12 +66,11 @@ const results = [
       "站内",
       view.querySelector("p").textContent,
     ]),
-  ...cities.map((city) => [
-    city.querySelector("h3").textContent,
-    "#" + city.id,
-    "旅行",
-    city.textContent,
-  ]),
+  ...places.map((place) => {
+    const guide = document.getElementById(place.hash.slice(1));
+    return [guide?.querySelector("h3").textContent || place.textContent, place.hash,
+      "旅行", place.hash.slice(1) + " " + (guide?.textContent || "")];
+  }),
   ...all(".directory a").map((a) => [
     a.textContent,
     a.getAttribute("href"),

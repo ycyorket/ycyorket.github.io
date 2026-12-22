@@ -8,10 +8,10 @@
       name="description"
       content="优森的个人主页，关注 AI 技术、智能体与产业变化，分享旅行地图和城市路线。"
     />
-    <link rel="stylesheet" href="/portal/site.css" />
+    <link rel="stylesheet" href="/portal/site.css?v=2" />
     <script defer src="/portal/coastlines.js"></script>
-    <script defer src="/portal/atlas.js"></script>
-    <script defer src="/portal/site.js"></script>
+    <script defer src="/portal/atlas.js?v=2"></script>
+    <script defer src="/portal/site.js?v=2"></script>
   </head>
   <body>
     <header>
@@ -61,7 +61,7 @@
               >
             </div>
           </div>
-          <svg id="atlas" viewBox="-303 -217 606 434" aria-label="城市索引，选择城市查看旅行路线"></svg>
+          <svg id="atlas" viewBox="-303 -217 606 434" aria-label="城市索引，选择城市查看位置或路线"></svg>
         </div>
 
         <div class="cards">
@@ -97,8 +97,22 @@
       <section class="detail" data-view="travel" hidden>
         <a class="back" href="#index">返回首页</a>
         <h2>旅行</h2>
-        <p>在地图上选一座城市，查看步行路线和沿途的博物馆。</p>
+        <p>点选城市查看地图，马德里和首尔另附步行路线。</p>
         <div id="map-slot"></div>
+        <div class="places" aria-label="旅行城市">
+          <a href="#chifeng" data-coords="118.96,42.27" data-label="160,-154">赤峰</a>
+          <a href="#wuxi" data-coords="120.31,31.49" data-label="220,-12" class="minor">无锡</a>
+          <a href="#wuwei" data-coords="102.63,37.93" data-label="74,-194">武威</a>
+          <a href="#kaifeng" data-coords="114.35,34.8" data-label="223,46" class="minor">开封</a>
+          <a href="#hong-kong" data-coords="114.17,22.32" data-label="178,116">香港</a>
+          <a href="#tokyo" data-coords="139.69,35.69" data-label="212,-111">东京</a>
+          <a href="#seoul" data-coords="126.98,37.57" data-label="224,-64" class="minor">首尔</a>
+          <a href="#dubai" data-coords="55.27,25.2" data-label="-193,88">迪拜</a>
+          <a href="#madrid" data-coords="-3.7,40.42" data-label="-199,-14">马德里</a>
+        </div>
+        <div id="place-detail" aria-live="polite" hidden>
+          <a target="_blank" rel="noopener"></a>
+        </div>
         <div class="latest" data-feed="travel"></div>
         <h3>城市路线</h3>
         <div class="city" id="madrid">
