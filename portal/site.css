@@ -406,6 +406,9 @@ input {
   border-bottom: 1px solid var(--line);
 }
 .prose tbody tr + tr { border-top: 1px solid var(--line); }
+.prose tr > :is(th, td) + :is(th, td) {
+  border-inline-start: 1px solid color-mix(in srgb, var(--fg) 12%, var(--line));
+}
 .prose :is(th, td)[align="right"] { text-align: right; }
 .prose :is(th, td)[align="center"] { text-align: center; }
 .prose tr:hover td { background: color-mix(in srgb, var(--ink) 3%, var(--bg)); }
