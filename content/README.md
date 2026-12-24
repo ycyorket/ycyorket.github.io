@@ -1,6 +1,6 @@
 # 扼浅的个人志
 
-在 `content/ai/` 或 `content/travel/` 中新增 Markdown 文件，用小写字母、数字和短横线命名。文件名决定文章地址。仓库公开，只提交已确认可以公开的内容。草稿请留在仓库之外。
+在 `content/ai/`、`content/science/` 或 `content/travel/` 中新增 Markdown 文件，用小写字母、数字和短横线命名。文件名决定文章地址。仓库公开，只提交已确认可以公开的内容。草稿请留在仓库之外。
 
 ```yaml
 ---
