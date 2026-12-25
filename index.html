@@ -6,9 +6,9 @@
     <title>扼浅的个人志 · Eugène</title>
     <meta
       name="description"
-      content="扼浅的个人主页，关注 AI 技术、智能体与产业变化，分享旅行地图和城市路线。"
+      content="扼浅的个人主页，记录 AI 与智能体的进展、旅行中的城市和日常生活里的科学问题。"
     />
-    <link rel="stylesheet" href="/portal/site.css?v=2" />
+    <link rel="stylesheet" href="/portal/site.css?v=3" />
     <script defer src="/portal/coastlines.js"></script>
     <script defer src="/portal/atlas.js?v=2"></script>
     <script defer src="/portal/site.js?v=3"></script>
@@ -26,6 +26,7 @@
       >
       <nav aria-label="栏目">
         <a href="#index">首页</a><a href="#ai">AI 观察</a><a href="#travel">旅行</a>
+        <a href="#science">科学笔记</a>
       </nav>
       <div class="tools">
         <button aria-label="搜索" id="search">
@@ -45,8 +46,7 @@
             <div class="eyebrow">EUGÈNE’S HOMEPAGE</div>
             <h1>你好，我是<span>扼浅</span>。</h1>
             <p class="intro">
-              来自岳阳的前端工程师，做数据可视化和 AI Agent。<br />在这里记录 AI
-              的变化，也记下旅途中的城市。
+              来自岳阳的前端工程师，做数据可视化和 AI Agent。<br />这里写 AI、旅途中的城市，也聊日常里的科学。
             </p>
             <div class="actions">
               <a href="#ai"
@@ -68,7 +68,7 @@
           <a href="#ai"
             ><img src="/portal/ai.webp" width="1024" height="502" alt="" style="height: auto" />
             <h2>AI 观察 <small>AI NOTES</small></h2>
-            <p>从模型和智能体，到产业、科学与日常工作。</p></a
+            <p>追踪模型与智能体的进展，看看它们怎样改变工作。</p></a
           >
           <a href="#travel"
             ><img src="/portal/travel.webp" width="1024" height="502" alt="" style="height: auto" />
@@ -76,6 +76,11 @@
             <p>沿着街道和铁路线，走进老城与博物馆。</p></a
           >
         </div>
+        <a class="science-link" href="#science">
+          <h2>科学笔记 <small>SCIENCE</small></h2>
+          <span>从日常生活中的问题出发，聊聊背后的科学。</span>
+          <span aria-hidden="true">→</span>
+        </a>
         <div class="latest" data-feed="all"></div>
       </section>
       <section class="detail" data-view="ai" hidden>
