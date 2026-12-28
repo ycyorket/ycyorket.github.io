@@ -1,5 +1,6 @@
 ---
 import '../../../portal/site.css';
+import { topics } from '../../topics';
 import { posts } from '../../posts';
 export function getStaticPaths() {
   return posts.map(({ section, slug, ...post }) => ({
@@ -15,7 +16,12 @@ for (const heading of headings) {
   else chapters.at(-1)?.children.push(heading);
 }
 const showToc = chapters.length >= 2;
-const { section } = Astro.params;
+const { section, slug } = Astro.params;
+const topic = section === 'ai' && topics.find(t => t.published.some(p => p.slug === slug));
+const series = topic ? topic.published : [];
+const position = series.findIndex(p => p.slug === slug);
+const previous = series[position - 1];
+const next = series[position + 1];
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -65,7 +71,17 @@ const { section } = Astro.params;
           </ol>
         </nav>
       )}
-      <article class="prose"><time>{date}</time><h1 style="font-size:clamp(30px,4vw,48px)">{title}</h1><Content /></article>
+      <article class="prose">
+        {topic && <div class="series"><a href="/#topics">知识专题</a> / <a href={topic.url}>{topic.name}</a></div>}
+        <time>{date}</time>
+        <h1 style="font-size:clamp(30px,4vw,48px)">{title}</h1>
+        <Content />
+        {topic && <aside class="series end">
+          <a href={topic.url}>返回《{topic.name}》专题目录</a>
+          {previous && <a href={previous.url}>上一篇　{previous.title}</a>}
+          {next && <a href={next.url}>下一篇　{next.title}</a>}
+        </aside>}
+      </article>
     </main>
     <footer><a href="/">首页</a><a href={'/#' + section}>返回栏目</a></footer>
 <script>
@@ -165,6 +181,8 @@ const { section } = Astro.params;
 </html>
 
 <style>
+  .series { font-size: 15px; margin-bottom: 12px; color: var(--meta); }
+  .series.end { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 38px; display: grid; gap: 12px; }
   .with-toc {
     width: min(94%, 1390px);
     display: grid;

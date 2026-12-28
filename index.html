@@ -8,10 +8,10 @@
       name="description"
       content="扼浅的个人主页，记录 AI 与智能体的进展、旅行中的城市和日常生活里的科学问题。"
     />
-    <link rel="stylesheet" href="/portal/site.css?v=3" />
+    <link rel="stylesheet" href="/portal/site.css?v=4" />
     <script defer src="/portal/coastlines.js"></script>
     <script defer src="/portal/atlas.js?v=2"></script>
-    <script defer src="/portal/site.js?v=3"></script>
+    <script defer src="/portal/site.js?v=4"></script>
   </head>
   <body>
     <header>
@@ -68,7 +68,7 @@
           <a href="#ai"
             ><img src="/portal/ai.webp" width="1024" height="502" alt="" style="height: auto" />
             <h2>AI 观察 <small>AI NOTES</small></h2>
-            <p>追踪模型与智能体的进展，看看它们怎样改变工作。</p></a
+            <p>读《前沿与变量》，也可以从六个知识专题了解 AI。</p></a
           >
           <a href="#travel"
             ><img src="/portal/travel.webp" width="1024" height="502" alt="" style="height: auto" />
@@ -86,11 +86,27 @@
       <section class="detail" data-view="ai" hidden>
         <a class="back" href="#index">返回首页</a>
         <h2>AI 观察</h2>
-        <p>周刊关注新技术和新产品，月刊回看它们对行业和社会的影响。</p>
-        <img class="banner" alt="" src="/portal/ai.webp" />
-        <div class="latest" data-feed="ai"></div>
-        <h3>研究与阅读</h3>
-        <div class="directory">
+        <p>读周刊和月刊，追踪 AI 的新进展。也可以按专题，从一个问题读起。</p>
+        <nav class="ai-nav" aria-label="AI 观察分栏">
+          <a href="#ai">全部文章</a>
+          <a href="#journal">前沿与变量</a>
+          <a href="#topics">知识专题</a>
+          <a href="#research">研究与阅读</a>
+        </nav>
+        <div data-panel="ai">
+          <img class="banner" alt="" src="/portal/ai.webp" />
+          <div class="latest" data-feed="ai"></div>
+        </div>
+        <div data-panel="journal" hidden>
+          <h3>前沿与变量</h3>
+          <p>周刊关注新技术和新产品，月刊回看它们对行业和社会的影响。</p>
+          <div class="latest" data-feed="journal"></div>
+        </div>
+        <div data-panel="topics" hidden>
+          <!-- topic-index -->
+        </div>
+        <div class="directory" data-panel="research" hidden>
+          <h3>研究与阅读</h3>
           <a href="https://arxiv.org/list/cs.AI/recent">arXiv · cs.AI <span>近期人工智能论文</span></a>
           <a href="https://openai.com/research/">OpenAI Research <span>模型与应用</span></a>
           <a href="https://www.anthropic.com/research"

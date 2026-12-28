@@ -1,17 +1,40 @@
 ---
 import { readFileSync } from 'node:fs';
+import TopicFigure from '../TopicFigure.astro';
+import { topics } from '../topics';
 import { posts } from '../posts';
 
 const escape = (value: string) => String(value)
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const template = readFileSync('index.html', 'utf8');
-const html = template.replace(/(<div class="latest" data-feed="(all|ai|travel|science)">)\s*<\/div>/g,
+const html = template.replace(/(<div class="latest" data-feed="(all|ai|journal|travel|science)">)\s*<\/div>/g,
   (_, open, section) => {
-    const items = posts.filter(post => section === 'all' || post.section === section);
+    const items = posts.filter(post => section === 'journal'
+      ? post.section === 'ai' && /^(weekly|monthly)-/.test(post.slug)
+      : section === 'all' || post.section === section);
     const links = items.map(post =>
       '<a href="' + post.url + '" data-summary="' + escape(post.summary) + '"><span>' +
       escape(post.title) + '</span><time>' + post.date + '</time></a>').join('');
     return open + links + '</div>';
   });
+const [before, after] = html.split('<!-- topic-index -->');
+if (!after) throw new Error('Missing topic index slot');
 ---
-<Fragment set:html={html} />
+<Fragment set:html={before} />
+<div class="topic-grid">
+  {topics.map(topic => (
+    <a href={topic.url} class="topic-card" data-name={topic.name} data-keywords={topic.groups.flatMap(g => g.items.map(item => item.title)).join(' ')}>
+      <div class="topic-cover"><TopicFigure id={topic.id} /></div>
+      <div class="topic-copy">
+        <small>{topic.number}　{topic.en}</small>
+        <h3>{topic.name}</h3>
+        <p>{topic.first.title}</p>
+        <div class="topic-status">
+          <span>{topic.updated ? `${topic.published.length} 篇已发布 · ${topic.updated} 更新` : '阅读导言与选题'}</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </div>
+    </a>
+  ))}
+</div>
+<Fragment set:html={after} />

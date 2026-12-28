@@ -781,3 +781,40 @@ article pre {
 @media (max-width: 1020px) {
   #atlas a.minor:not(:focus):not(:hover):not([aria-current]) .map-label { display: none; }
 }
+
+/* AI 观察 */
+.ai-nav {
+  margin: 24px 0 0;
+  gap: clamp(14px, 4vw, 34px);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  color: var(--meta);
+}
+.ai-nav .active { font-weight: 650; }
+[data-feed="journal"]:not(:empty) { margin-top: 16px; }
+[data-feed="journal"]:not(:empty)::before { content: none; }
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 28px;
+  margin-top: 28px;
+}
+.topic-card, .topic-copy { display: flex; flex-direction: column; }
+.topic-cover {
+  background: color-mix(in srgb, var(--ink) 5%, var(--bg));
+  border-radius: 5px;
+  padding: 10px 0;
+}
+.topic-figure { display: block; width: min(100%, 256px); height: auto; margin: auto; color: var(--ink); }
+.topic-copy { flex: 1; padding: 18px 0 10px; border-bottom: 1px solid var(--line); }
+.topic-copy small, .topic-kicker { font: 13px/1.4 Georgia, serif; letter-spacing: .11em; color: var(--ink); text-transform: uppercase; }
+.topic-card h3 { margin: 6px 0 0; font-size: 25px; }
+.topic-status { display: flex; justify-content: space-between; align-items: center; color: var(--meta); font-size: 13px; margin-top: auto; }
+.topic-status span:last-child { font-size: 21px; color: var(--ink); }
+.topic-card:is(:hover,:focus-visible) .topic-cover { background: color-mix(in srgb, var(--ink) 10%, var(--bg)); }
+.topic-card:is(:hover,:focus-visible) .topic-copy { border-color: var(--ink); }
+@media (max-width: 660px) {
+  .topic-grid { grid-template-columns: 1fr; gap: 26px; }
+  .ai-nav { font-size: clamp(12px, 3.85vw, 15px); justify-content: space-between; gap: 4px; }
+  .topic-copy { padding-top: 12px; }
+}
