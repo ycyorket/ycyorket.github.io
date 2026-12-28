@@ -31,7 +31,16 @@ const { section } = Astro.params;
     <main class:list={{ 'with-toc': showToc }}>
       {showToc && (
         <nav class="toc" aria-label="文章目录">
-          <div class="toc-label">文章目录</div>
+          <div class="toc-label">
+            <span>文章目录</span>
+            <button class="toc-fold" aria-controls="chapters" aria-expanded="true" aria-label="收起目录" title="收起目录">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M9 4v16"/>
+                <path class="fold-arrow" d="m16.5 9-3 3 3 3"/>
+              </svg>
+            </button>
+          </div>
           <button class="toc-toggle" aria-expanded="false" aria-controls="chapters">
             文章目录<span class="toc-current"></span><span class="chevron"></span>
           </button>
@@ -56,7 +65,8 @@ const { section } = Astro.params;
           </ol>
         </nav>
       )}
-      <article class="prose"><time>{date}</time><h1 style="font-size:clamp(30px,4vw,48px)">{title}</h1><Content /></article>\n    </main>
+      <article class="prose"><time>{date}</time><h1 style="font-size:clamp(30px,4vw,48px)">{title}</h1><Content /></article>
+    </main>
     <footer><a href="/">首页</a><a href={'/#' + section}>返回栏目</a></footer>
 <script>
   const toc = document.querySelector<HTMLElement>('.toc');
@@ -68,6 +78,20 @@ const { section } = Astro.params;
     const items = links.flatMap(link => {
       const heading = document.getElementById(link.getAttribute('href')!.slice(1));
       return heading ? [{link, heading}] : [];
+    });
+    const fold = toc.querySelector<HTMLButtonElement>('.toc-fold')!;
+    function setFolded(folded: boolean) {
+      toc!.classList.toggle('folded', folded);
+      fold.setAttribute('aria-expanded', String(!folded));
+      fold.title = folded ? '展开目录' : '收起目录';
+      fold.setAttribute('aria-label', fold.title);
+    }
+    try { setFolded(localStorage.getItem('article-toc-folded') === '1'); } catch {}
+    fold.addEventListener('click', () => {
+      const folded = !toc.classList.contains('folded');
+      setFolded(folded);
+      try { localStorage.setItem('article-toc-folded', folded ? '1' : '0'); } catch {}
+      if (!folded && current) reveal(current);
     });
     function closeMenu() { toggle.setAttribute('aria-expanded', 'false'); }
     function reveal(link: HTMLAnchorElement) {
@@ -167,7 +191,28 @@ const { section } = Astro.params;
     font-size: 14px;
     letter-spacing: .08em;
   }
-  .toc-label { margin-bottom: 16px; }
+  .toc-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: -6px 0 10px;
+  }
+  .toc-fold {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    color: var(--meta);
+  }
+  .toc-fold:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .folded .fold-arrow { transform: translateX(30px) scaleX(-1); }
+  @media (width > 1040px) {
+    .with-toc:has(.toc.folded) { grid-template-columns: 1fr 710px 1fr; }
+    .toc.folded .toc-label > span, .toc.folded ol { display: none; }
+    .toc.folded { max-width: 34px; justify-self: start; }
+    .toc.folded .toc-fold { border: 1px solid var(--line); }
+  }
   .toc-toggle { display: none; }
   .toc ol, .toc ul { padding: 0; margin: 0; list-style: none; }
   .toc ol {
@@ -186,7 +231,7 @@ const { section } = Astro.params;
     border-left: 2px solid transparent;
   }
   .toc-row a { display: flex; gap: 9px; flex: 1; min-width: 0; }
-  .toc-row a span { font: 12px/22px ui-monospace, monospace; }
+  .toc-row a span { flex: 0 0 2ch; white-space: nowrap; overflow-wrap: normal; font: 12px/22px ui-monospace, monospace; }
   .toc a:hover, .toc button:hover { color: var(--ink); }
   .toc a[aria-current], .toc .here > .toc-row a {
     border-left-color: var(--ink);
