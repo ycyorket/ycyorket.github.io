@@ -23,13 +23,16 @@ function route() {
     link.href = "https://www.google.com/maps/search/?api=1&query=" + lat + "," + lon;
     link.textContent = "在地图上查看" + city.textContent;
   }
-  const current = city ? "travel" : views.find((x) => x.dataset.view === hash)?.dataset.view || "index";
+  const panels = all("[data-panel]");
+  const panel = panels.find(item => item.dataset.panel === hash);
+  panels.forEach(item => (item.hidden = item !== panel));
+  const current = panel ? "ai" : city ? "travel" : views.find((x) => x.dataset.view === hash)?.dataset.view || "index";
   if (dialog.open) dialog.close();
   views.forEach((view) => (view.hidden = view.dataset.view !== current));
   const slot = current === "travel" ? $("#map-slot") : homeMap;
   if (globe.parentElement !== slot) slot.append(globe);
   for (const a of all("nav a")) {
-    const active = a.hash === "#" + current;
+    const active = a.hash === "#" + (a.closest(".ai-nav") ? hash : current);
     a.classList.toggle("active", active);
     if (active) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -37,6 +40,9 @@ function route() {
   const active = views.find((x) => !x.hidden);
   document.title =
     current === "index" ? initialTitle : active.querySelector("h2").textContent + " · Eugène";
+  if (panel && hash !== "ai") {
+    document.title = $('.ai-nav [aria-current]').textContent + " · " + document.title;
+  }
   if (guide) guide.scrollIntoView({ block: "center" });
   else if (city) $(".places").scrollIntoView({ block: "center" });
   else scrollTo(0, 0);
@@ -66,6 +72,10 @@ const results = [
       "站内",
       view.querySelector("p").textContent,
     ]),
+  ...all('.ai-nav a:not([href="#ai"])').map(link => [link.textContent, link.hash, "AI 观察", ""]),
+  ...all(".topic-card").map(card => [
+    card.dataset.name, card.getAttribute("href"), "知识专题", card.dataset.keywords,
+  ]),
   ...places.map((place) => {
     const guide = document.getElementById(place.hash.slice(1));
     return [guide?.querySelector("h3").textContent || place.textContent, place.hash,

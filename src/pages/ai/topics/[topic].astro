@@ -1,0 +1,87 @@
+---
+import '../../../../portal/site.css';
+import { topics } from '../../../topics';
+import TopicFigure from '../../../TopicFigure.astro';
+
+export function getStaticPaths() {
+  return topics.map((topic, i) => ({
+    params: { topic: topic.id },
+    props: { topic, next: topics[(i + 1) % topics.length] },
+  }));
+}
+const { topic, next } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content={topic.intro} />
+    <title>{topic.name} · 知识专题 · Eugène</title>
+    <script is:inline>try {document.documentElement.classList.toggle('dark',localStorage.yousen==='1')} catch {}</script>
+  </head>
+  <body>
+    <header><a class="brand" href="/">Eugène</a><a href="/#ai">AI 观察</a></header>
+    <main>
+      <a href="/#topics" class="back">← 全部知识专题</a>
+      <div class="mast">
+        <div>
+          <div class="topic-kicker">{topic.number}　{topic.en}</div>
+          <h1>{topic.name}</h1>
+          {topic.updated && <small>{topic.published.length} 篇已发布 · {topic.updated} 更新</small>}
+        </div>
+        <TopicFigure id={topic.id} />
+      </div>
+      <section class="lead">
+        <h2>{topic.first.title}</h2>
+        <p>{topic.intro}</p>
+        {topic.first.post && <a href={topic.first.post.url}>阅读全文 →</a>}
+      </section>
+      {topic.groups.map(group => (
+        <section>
+          <h2>{group.heading}</h2>
+          <ol>
+            {group.items.map(item => (
+              <li>
+                <span class="number">{String(item.order).padStart(2, '0')}</span>
+                {item.post ? (
+                  <a href={item.post.url}>{item.title}<span aria-hidden="true"> ↗</span></a>
+                ) : <span>{item.title}</span>}
+                <small>{item.post ? '已发布' : item.slug === topic.first.slug ? '首轮选题' : '计划中'}</small>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+      {topic.related && (
+        <section class="related">
+          <small>延伸阅读　·　前沿与变量　{topic.related.date}</small>
+          <a href={topic.related.url}>{topic.related.title} ↗</a>
+        </section>
+      )}
+    </main>
+    <footer><a href="/#topics">全部专题</a><a href={next.url}>下一专题　{next.name} →</a></footer>
+  </body>
+</html>
+<style>
+  main { max-width: 820px; margin: 38px auto; }
+  .mast { display:grid; grid-template-columns: 1fr 32%; align-items:center; padding: 20px 0; border-block:1px solid var(--line); }
+  h1 { margin: 6px 0; font-size:clamp(30px, 5vw, 50px); }
+  h2 { font-size:clamp(21px, 3vw, 26px); text-wrap:pretty; }
+  small, .number { color:var(--meta); font-size:13px; font-variant-numeric:tabular-nums; }
+  section { margin: 36px 0; }
+  .lead p { font:17px/1.95 system-ui,sans-serif; margin:12px 0; }
+  ol { padding:0; margin:10px 0 0; }
+  li { display:grid; grid-template-columns: 2ch 1fr auto; gap:16px; align-items:baseline; padding:14px 0; border-bottom:1px solid var(--line); color:var(--meta); }
+  section a { color:var(--ink); font-weight:600; }
+  section a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .related { padding:18px 22px; background:color-mix(in srgb, var(--ink) 5%, var(--bg)); }
+  .related a { display:block; margin-top:4px; }
+  @media(max-width:600px) {
+    main { margin-top:24px; }
+    .mast { grid-template-columns: 1fr; gap:14px; }
+    .mast :global(svg) { max-width:190px; }
+    li { gap:10px; font-size:15px; }
+    small { font-size:12px; }
+  }
+</style>

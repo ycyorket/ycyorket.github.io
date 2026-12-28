@@ -1,0 +1,51 @@
+---
+interface Props { id: string }
+const { id } = Astro.props;
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+---
+<svg class="topic-figure" viewBox="0 0 240 138" width="240" height="138" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+  <g opacity=".16" stroke-width=".7">
+    {range(17).map(i => <path d={`M${24+i*12} 9v120`} />)}
+    {range(11).map(i => <path d={`M24 ${9+i*12}h192`} />)}
+  </g>
+  {id === 'foundations' && <>
+    <path d="M25 111C82 112 94 30 210 34" stroke-width="2.6"/>
+    {range(29).map(i => <circle cx={32+i*6.3} cy={75+36*Math.cos(i/8)+15*Math.sin(i*3.7)+Math.sin(i*9)*9} r={i%4 ? 2.5 : 4} fill={i%4 ? 'currentColor' : 'var(--hot)'} stroke="none"/>)}
+  </>}
+  {id === 'models' && <>
+    {range(3).map(i => range(5).map(j =>
+      <path opacity=".55" d={`M46 ${35+i*34}L120 ${17+j*26}L194 ${35+i*34}`} />))}
+    <path d="M46 103L120 43L194 69" stroke="var(--hot)" stroke-width="3"/>
+    {[3,5,3].map((n,i) => range(n).map(j =>
+      <circle cx={46+i*74} cy={n===3 ? 35+j*34 : 17+j*26} r="6" fill={i===1 && j===1 ? 'var(--hot)' : 'var(--bg)'} stroke-width="2"/>))}
+  </>}
+  {id === 'training' && <g transform="rotate(-17 120 69)">
+    {range(10).map(i => <ellipse cx={102+2*i} cy="69" rx={9+i*10} ry={4+i*5} />)}
+    <path d="M207 57L179 91L146 54L122 77L102 69" stroke="var(--hot)" stroke-width="2.5"/>
+    {[[207,57],[179,91],[146,54],[122,77],[102,69]].map(([x,y]) => <circle cx={x} cy={y} r="3.5" fill="var(--hot)" stroke="none"/>)}
+  </g>}
+  {id === 'agents' && <>
+    {[[65,52],[175,52],[120,99]].map(([x,y],i) => <g transform={`translate(${x} ${y}) rotate(${i*32})`}>
+      <circle r="30" stroke-dasharray="3 4"/>
+      {range(5).map(j => <g transform={`rotate(${72*j})`}>
+        <path d="M0 0V-30L28.53 -9.27"/>
+        <circle cy="-30" r="4.5" fill="var(--bg)"/>
+      </g>)}
+      <circle r="7" fill="currentColor"/>
+    </g>)}
+    <path d="M65 52H175L120 99Z" stroke="var(--hot)" stroke-width="2"/>
+    <circle cx="120" cy="52" r="5" fill="var(--hot)" stroke="none"/>
+  </>}
+  {id === 'infra' && <g transform="translate(120 65) scale(1 .58) rotate(45)">
+    {[16,8,0].map(n => <rect x={-60+n} y={-60+n} width="120" height="120" fill="var(--bg)" stroke-width="2.4"/>)}
+    {range(4).map(i => <g transform={`rotate(${i*90})`}>
+      {range(11).map(j => <path d={`M${j*10-50} -60v-15l${(j-5)*2} -10`} />)}
+    </g>)}
+    {range(5).map(i => range(5).map(j => <rect x={i*19-46} y={j*19-46} width="16" height="16" fill={i===2&&j===2 ? 'var(--hot)' : 'currentColor'} fill-opacity={i===2&&j===2 ? 1 : .15}/>))}
+  </g>}
+  {id === 'frontiers' && <>
+    {range(16).map(i => <path d={`M${30+i*12} ${69-43*Math.sin(i*.45)}v${86*Math.sin(i*.45)}`} opacity=".6"/>)}
+    {[-1,1].map(k => <polyline points={range(151).map(i => (30+i*1.2)+','+(69+k*43*Math.sin(i*.045))).join(' ')} stroke-width="2.2"/>)}
+    {range(16).map(i => <circle cx={30+i*12} cy={69+43*Math.sin(i*.45)} r="3" fill="var(--hot)" stroke="none"/>)}
+  </>}
+</svg>
