@@ -7,7 +7,14 @@ export function getStaticPaths() {
   }));
 }
 const { article, title, date, summary } = Astro.props;
-const { Content } = article;
+const { Content, getHeadings } = article;
+const headings = getHeadings().filter(h => h.depth >= 2 && h.depth <= 4 && h.slug);
+const chapters: { title: typeof headings[number], children: typeof headings }[] = [];
+for (const heading of headings) {
+  if (heading.depth === 2) chapters.push({ title: heading, children: [] });
+  else chapters.at(-1)?.children.push(heading);
+}
+const showToc = chapters.length >= 2;
 const { section } = Astro.params;
 ---
 <!doctype html>
@@ -21,7 +28,214 @@ const { section } = Astro.params;
   </head>
   <body>
     <header><a class="brand" href="/">Eugène</a><a href={'/#' + section}>{section === 'ai' ? 'AI 观察' : section === 'science' ? '科学笔记' : '旅行'}</a></header>
-    <main><article class="prose"><time>{date}</time><h1 style="font-size:clamp(30px,4vw,48px)">{title}</h1><Content /></article></main>
+    <main class:list={{ 'with-toc': showToc }}>
+      {showToc && (
+        <nav class="toc" aria-label="文章目录">
+          <div class="toc-label">文章目录</div>
+          <button class="toc-toggle" aria-expanded="false" aria-controls="chapters">
+            文章目录<span class="toc-current"></span><span class="chevron"></span>
+          </button>
+          <ol id="chapters">
+            {chapters.map(({title, children}, i) => (
+              <li>
+                <div class="toc-row">
+                  <a href={'#' + title.slug}><span>{String(i+1).padStart(2, '0')}</span>{title.text}</a>
+                  {children.length > 0 && (
+                    <button aria-label={title.text + '的小节'} aria-controls={'subsections-'+i} aria-expanded="false">
+                      <span class="chevron"></span>
+                    </button>
+                  )}
+                </div>
+                {children.length > 0 && (
+                  <ul id={'subsections-'+i} hidden>
+                    {children.map(h => <li><a class:list={{ minor: h.depth === 4 }} href={'#' + h.slug}>{h.text}</a></li>)}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <article class="prose"><time>{date}</time><h1 style="font-size:clamp(30px,4vw,48px)">{title}</h1><Content /></article>\n    </main>
     <footer><a href="/">首页</a><a href={'/#' + section}>返回栏目</a></footer>
+<script>
+  const toc = document.querySelector<HTMLElement>('.toc');
+  if (toc) {
+    const toggle = toc.querySelector<HTMLButtonElement>('.toc-toggle')!;
+    const label = toc.querySelector<HTMLElement>('.toc-current')!;
+    const list = toc.querySelector<HTMLOListElement>('ol')!;
+    const links = Array.from(list.querySelectorAll('a'));
+    const items = links.flatMap(link => {
+      const heading = document.getElementById(link.getAttribute('href')!.slice(1));
+      return heading ? [{link, heading}] : [];
+    });
+    function closeMenu() { toggle.setAttribute('aria-expanded', 'false'); }
+    function reveal(link: HTMLAnchorElement) {
+      const y = link.getBoundingClientRect().top - list.getBoundingClientRect().top;
+      if (y < 0 || y + link.offsetHeight > list.clientHeight)
+        list.scrollTop += y - list.clientHeight / 3;
+    }
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      const selected = list.querySelector<HTMLAnchorElement>('.here > .toc-row a');
+      if (open && selected) reveal(selected);
+    });
+    document.addEventListener('click', event => {
+      if (!(event.target instanceof Element) || !toc.contains(event.target)) closeMenu();
+    });
+    toc.addEventListener('focusout', event => {
+      if (event.relatedTarget instanceof Node && !toc.contains(event.relatedTarget)) closeMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+    list.querySelectorAll('button').forEach(button => {
+      const sub = document.getElementById(button.getAttribute('aria-controls')!)!;
+      button.addEventListener('click', () => {
+        sub.hidden = !sub.hidden;
+        button.setAttribute('aria-expanded', String(!sub.hidden));
+      });
+    });
+    let current: HTMLAnchorElement | undefined;
+    let pending = false;
+    function update() {
+      pending = false;
+      const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      let selected = items[0];
+      for (const item of items) {
+        if (!bottom && item.heading.getBoundingClientRect().top > 90) break;
+        selected = item;
+      }
+      if (!selected) return;
+      const row = selected.link.closest('ol > li')!;
+      const chapter = row.querySelector<HTMLAnchorElement>('.toc-row a')!;
+      const link = selected.link.closest('[hidden]') ? chapter : selected.link;
+      if (current === link) return;
+      current?.removeAttribute('aria-current');
+      list.querySelector('.here')?.classList.remove('here');
+      row.classList.add('here');
+      current = link;
+      link.setAttribute('aria-current', 'location');
+      label.textContent = chapter.textContent!.slice(chapter.querySelector('span')!.textContent!.length);
+      if (toggle.offsetWidth === 0 && !list.matches(':hover')) reveal(link);
+    }
+    function schedule() {
+      if (!pending) { pending = true; requestAnimationFrame(update); }
+    }
+    list.addEventListener('click', event => {
+      if (event.target instanceof Element && event.target.closest('a')) closeMenu();
+      schedule();
+    });
+    window.addEventListener('scroll', schedule, {passive: true});
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    new ResizeObserver(schedule).observe(document.querySelector('article')!);
+    update();
+  }
+</script>
   </body>
 </html>
+
+<style>
+  .with-toc {
+    width: min(94%, 1390px);
+    display: grid;
+    grid-template-columns: minmax(225px, 1fr) minmax(0, 710px) minmax(0, 1fr);
+    column-gap: clamp(28px, 3vw, 48px);
+    align-items: start;
+  }
+  .with-toc .prose { width: 100%; min-width: 0; margin: 0 auto; }
+  .with-toc :global(article :is(h2,h3,h4)) { scroll-margin-top: 24px; }
+  .toc {
+    position: sticky;
+    top: 32px;
+    margin: 58px 0 0;
+    display: block;
+    max-width: 270px;
+    width: 100%;
+    justify-self: end;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .toc-label, .toc-toggle {
+    color: var(--fg);
+    font-weight: 650;
+    font-size: 14px;
+    letter-spacing: .08em;
+  }
+  .toc-label { margin-bottom: 16px; }
+  .toc-toggle { display: none; }
+  .toc ol, .toc ul { padding: 0; margin: 0; list-style: none; }
+  .toc ol {
+    border-left: 1px solid var(--line);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    max-height: calc(100dvh - 106px);
+  }
+  .toc-row { display: flex; align-items: start; }
+  .toc a {
+    display: block;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: var(--meta);
+    padding: 8px 4px 8px 12px;
+    border-left: 2px solid transparent;
+  }
+  .toc-row a { display: flex; gap: 9px; flex: 1; min-width: 0; }
+  .toc-row a span { font: 12px/22px ui-monospace, monospace; }
+  .toc a:hover, .toc button:hover { color: var(--ink); }
+  .toc a[aria-current], .toc .here > .toc-row a {
+    border-left-color: var(--ink);
+    color: var(--ink);
+    font-weight: 650;
+  }
+  .toc ul a { font-size: 13px; padding: 6px 6px 6px 36px; }
+  .toc ul a.minor { padding-left: 48px; }
+  .toc-row button { flex: none; width: 30px; height: 38px; color: var(--meta); }
+  .chevron {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg) translate(-1px,-1px);
+  }
+  [aria-expanded=true] .chevron { transform: rotate(225deg); }
+  .toc :focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  @media (max-width: 1040px) {
+    .with-toc { display: block; width: min(90%, 710px); }
+    .with-toc .prose { padding-top: 32px; }
+    .with-toc :global(article :is(h2,h3,h4)) { scroll-margin-top: 64px; }
+    .toc { margin: 0; top: 0; max-width: none; z-index: 5; background: var(--bg); }
+    .toc-label, .toc ol { display: none; }
+    .toc-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 6px 13px 0;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--line);
+    }
+    .toc-current {
+      flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis;
+      color: var(--meta); font-size: 13px; letter-spacing: normal; font-weight: 400;
+    }
+    .toc-toggle[aria-expanded=true] + ol {
+      display: block;
+      position: absolute;
+      inset: 100% 0 auto;
+      padding-block: 8px;
+      max-height: min(70dvh, 580px);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 24px #17294614;
+    }
+    .toc-row button { width: 44px; height: 44px; }
+    .toc a { padding-block: 11px; }
+  }
+</style>
