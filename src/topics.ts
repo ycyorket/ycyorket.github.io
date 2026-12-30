@@ -32,9 +32,10 @@ const outlines: Outline[] = [
   {
     id: 'models', name: '模型与架构', en: 'Architectures',
     intro: '读到“奖杯放不进箱子，因为它太大了”，你知道“它”指奖杯。把“大”改成“小”，答案就变了。Transformer 的注意力机制让每个词在不同的上下文里，从其他词那里获取不同的信息。',
-    lead: 'attention',
+    lead: 'llm-explained',
     chapters: [
       ['把语言变成数字', [
+        ['llm-explained', '大语言模型简单拆解'],
         ['embeddings', '模型怎样用一串数字表示一个词？'],
         ['attention', 'Transformer 怎样判断一句话里的“它”指什么？'],
         ['sequence-models', '从 RNN 到 Transformer，语言模型怎样记住上文？'],
